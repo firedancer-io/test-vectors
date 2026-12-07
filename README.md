@@ -61,6 +61,8 @@ A pin is on the newest protocol version tag at or before it. So a team can creat
 
 # What to do when
 
+New vectors start in `edge/`. A changed vector stays in the folder it is already in, `stable/` included.
+
 A vector can move to `stable/` once both dev branches pass it. Either team can open the pull request that moves it.
 
 If the clients disagree on a vector in `edge/`, the teams work out which one is right. The vector stays in `edge/` until both pass.
@@ -91,6 +93,7 @@ If the clients disagree on a vector in `edge/`, the teams work out which one is 
 ## You make a breaking change, such as a changed error code
 
 - Open a test-vectors pull request and a pull request in your own repository.
+- The test-vectors pull request changes the affected vectors where they are, in `stable/`. Nothing is copied to `edge/`.
 - The other team prepares the matching change in its repository.
 - When both are ready, the test-vectors pull request merges first. Each client pull request then moves its pin to the new protocol version and merges.
 
