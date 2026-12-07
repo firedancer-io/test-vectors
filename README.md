@@ -61,7 +61,11 @@ A pin is on the newest protocol version tag at or before it. So a team can creat
 
 # What to do when
 
+New vectors start in `edge/`. A changed vector stays in the folder it is already in, `stable/` included.
+
 A vector can move to `stable/` once both dev branches pass it. Either team can open the pull request that moves it.
+
+The move is a change to `stable/`. Both teams approve it, and it creates the next protocol version. The files go from `edge/<feature>/<harness>/` or `edge/new/<harness>/` to `stable/<harness>/`.
 
 If the clients disagree on a vector in `edge/`, the teams work out which one is right. The vector stays in `edge/` until both pass.
 
@@ -81,17 +85,21 @@ If the clients disagree on a vector in `edge/`, the teams work out which one is 
 
 - Regenerate every vector that turns the feature on, using the new ID.
 - If any of those vectors are in `stable/`, handle it the same way as a breaking change.
+- If they are all in `edge/`, the pull request notifies both teams but does not need the other team's approval.
 
 ## You delete a feature gate (cleanup)
 
 - Open a test-vectors pull request that turns the feature on in every vector and regenerates the expected results.
+- This changes `stable/`, so both teams approve it and it creates the next protocol version.
 - The other client should pass without code changes. If it does not, the feature has a bug.
 - After it merges, delete the gate and move your pin.
 
 ## You make a breaking change, such as a changed error code
 
 - Open a test-vectors pull request and a pull request in your own repository.
+- The test-vectors pull request changes the affected vectors where they are, in `stable/`. Nothing is copied to `edge/`.
 - The other team prepares the matching change in its repository.
+- Before approving, each team runs the test-vectors pull request against its dev branch with its own change applied. Without that change, the dev branch fails the changed vectors.
 - When both are ready, the test-vectors pull request merges first. Each client pull request then moves its pin to the new protocol version and merges.
 
 ## You create a release branch
